@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toucherapide.github.io/sitemap.xml

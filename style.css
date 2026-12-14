@@ -1,0 +1,116 @@
+/*
+VOICE: clair, pratique, comme une fiche mémo bien imprimée qu'on garde à côté de son clavier.
+IDEA: une carte de référence de clavier — les touches sont dessinées comme de vraies touches.
+PICTURE: un morceau de clavier en relief avec les touches du raccourci mis en avant.
+COLOUR and TYPE: blanc, encre noire, rouge signal #e4002b ; Archivo large pour les titres, Archivo pour le texte.
+LAYOUT: bord gauche strict, tableaux pleine largeur, barre de recherche collante en haut.
+*/
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e0e);
+  --ink:light-dark(#141414,#f1f1f1);
+  --mute:light-dark(#5c5c5c,#a9a9a9);
+  --line:light-dark(#e2e2e2,#2a2a2a);
+  --panel:light-dark(#f4f4f2,#181818);
+  --red:light-dark(#e4002b,#ff4d62);
+  --key:light-dark(#fbfbfb,#262626);
+  --keyedge:light-dark(#c9c9c9,#0a0a0a);
+  --keyline:light-dark(#d4d4d4,#3b3b3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;font-stretch:112%;font-weight:800;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5.4vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin-top:1.6em;padding-top:.5em;border-top:4px solid var(--ink)}
+h3{font-size:20px;margin-top:1.4em}
+p{max-width:68ch}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;max-width:1240px;margin:auto;padding:10px max(5vw,16px)}
+.logo{font-weight:800;font-stretch:112%;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--red);color:#fff;font-size:15px;box-shadow:0 3px 0 #9d001e}
+nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15px}
+nav a{text-decoration:none;padding:8px 0}
+nav a[aria-current]{color:var(--red);font-weight:700}
+
+.wrap{max-width:1240px;margin:auto;padding:clamp(24px,4vw,56px) max(5vw,16px)}
+
+/* Héros */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding-bottom:12px}
+.hero p.lead{font-size:19px;color:var(--mute)}
+.board{background:var(--panel);border-radius:14px;padding:clamp(14px,2.4vw,26px);display:grid;gap:8px}
+.board .row{display:grid;gap:8px}
+.board .row kbd{overflow:hidden;font-size:clamp(11px,1.5vw,15px);height:clamp(36px,5vw,52px);display:grid;place-items:center;padding:0 4px}
+.board .row kbd.on{background:var(--red);color:#fff;border-color:#9d001e;box-shadow:0 4px 0 #9d001e}
+.board .cap{font-size:14px;color:var(--mute);margin:6px 0 0}
+@media (prefers-reduced-motion:no-preference){.board .row kbd.on{animation:press 2.4s ease-in-out infinite}}
+@keyframes press{0%,70%,100%{transform:none}80%{transform:translateY(3px);box-shadow:0 1px 0 #9d001e}}
+
+/* Touches */
+kbd{font:600 .82em/1 Archivo,system-ui,sans-serif;display:inline-block;min-width:1.9em;text-align:center;padding:.38em .5em;border:1px solid var(--keyline);border-bottom-color:var(--keyedge);border-radius:6px;background:var(--key);box-shadow:0 2px 0 var(--keyedge);white-space:nowrap;vertical-align:.08em}
+.k{white-space:nowrap}
+
+/* Recherche */
+.search{position:sticky;top:61px;z-index:4;background:var(--bg);padding:12px 0;margin:8px 0 0}
+.search input{width:100%;font:inherit;font-size:17px;padding:12px 16px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);min-height:48px}
+.search small{display:block;color:var(--mute);font-size:14px;margin-top:6px}
+
+/* Sommaire */
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.toc a{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:15px}
+.toc a:hover{border-color:var(--red)}
+
+/* Tableaux */
+table{width:100%;border-collapse:collapse;margin:8px 0 4px}
+th{text-align:left;font-size:14px;color:var(--mute);font-weight:600;padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%}
+tr.hide{display:none}
+section.hide{display:none}
+.copy{float:right;font:600 13px Archivo,sans-serif;border:1px solid var(--line);background:none;color:var(--mute);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:32px}
+.copy:hover{color:var(--red);border-color:var(--red)}
+.none{display:none;padding:18px;background:var(--panel);border-radius:10px}
+
+/* Cartes d'accueil */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.card{display:block;padding:22px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:var(--bg);transition:border-color .15s}
+.card:hover{border-color:var(--red);color:inherit}
+.card h3{margin:10px 0 6px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+
+/* Astuces */
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:12px 0;list-style-position:outside}
+summary:hover{color:var(--red)}
+details .ans{padding:0 0 14px}
+details ol,details ul{padding-left:1.3em;margin:.4em 0}
+details li{margin:.25em 0}
+.os{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;background:var(--panel);margin-right:6px}
+code{font:15px/1.4 ui-monospace,Consolas,monospace;background:var(--panel);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.note{background:var(--panel);border-left:4px solid var(--red);padding:12px 16px;border-radius:0 8px 8px 0;font-size:15px;max-width:72ch}
+
+footer{border-top:4px solid var(--ink);margin-top:48px}
+footer .in{max-width:1240px;margin:auto;padding:24px max(5vw,16px) 40px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--mute)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .search{top:0;position:relative}
+  .top{position:relative}
+}
+@media(max-width:600px){
+  table{font-size:15px}
+  thead{display:none}
+  tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}
+  td{border:0;padding:3px 0;width:auto!important}
+  td:first-child{padding-bottom:6px}
+  .copy{display:none}
+  td[data-l]::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute);font-weight:600}
+}
+
+/* Bouton mode sombre */
+.themeb{margin-left:auto;font:600 14px Archivo,system-ui,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;min-height:36px}
+.themeb:hover{border-color:var(--red)}
